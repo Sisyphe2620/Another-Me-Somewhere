@@ -1,9 +1,11 @@
 # 开发待办
 ## P0 — 下一轮优先
+- [x] CORE-003：完成 V2.9.3 素材分离和 Chromium 回归。
+- [ ] CORE-003：总控审核合并，随后核对 Pages 的 V2.9.3 入口及素材响应。
 - [x] JOURNAL-002：完成六条底部皮革书签的正式入口实现和本地回归，进入 PR #12 验收。
 - [x] JOURNAL-002：用户已验收六条底部书签的模型效果。
 - [x] JOURNAL-002：总控技术验收及合并（PR #12，1731caa）。
-- [ ] JOURNAL-002：确认 Pages 线上响应 V2.9.2 与实现 blob 一致。GitHub Pages 工作流成功；线上 HTTP/响应 blob 尚待独立核对（当前总控网络访问失败）。[Pages 工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46483086794)。
+- [x] JOURNAL-002：CORE-003 实测 Pages HTTP 200，V2.9.2 响应与 main 入口 blob `d3727a8` 一致。
 - [ ] JOURNAL-002：Safari、硬件 GPU、真实设备与竖屏触控体验。
 - [x] JOURNAL-001：候选移除外部投影接收面，Codex 两种模式 Chromium 回归与截图对比通过；总控源码范围复核通过。
 - [ ] V2.9.1 目标设备视觉验收：Safari、硬件 GPU、触控、键盘、小屏、旧入口、WebGL 丢失、动态穿模、指南针和圆角细节。

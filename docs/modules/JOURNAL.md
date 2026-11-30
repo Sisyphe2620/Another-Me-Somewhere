@@ -57,3 +57,8 @@
 ### 总控最终技术验收（2026-11-30）
 - 核对 PR #12 全部 12 个文件、完整正式入口源码、18 项内嵌素材及章节导航，确认用户验收的实现与最终 PR 头源码完全一致。无阻塞问题，采用普通 merge 保留历史。总控未独立重跑 Chromium；Codex 双路径、模拟触控和几何抽样证据保留，Safari、硬件 GPU、真机触控和窄竖屏体验仍待验证。
 - 合并提交：`1731caa810194c0737801b6ae8a5e31a33935372`。GitHub Pages 工作流成功；线上 HTTP/响应 blob 尚待独立核对（当前总控网络访问失败）。[Pages 工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46483086794)。
+
+## V2.9.3 候选 · CORE-003
+
+- 封面和章节贴图改用相对 URL 从 `assets/journal/` 读取。SVG 布纹及程序生成的皮革书签纹理沿用原实现。
+- [WebGL 与 CSS 同姿态对比及六书签回归](core-003/README.md)。待总控审核。
