@@ -1,8 +1,12 @@
 # 当前开发进度
 更新：2026-11-30（Winnipeg 本地日期）
+## V2.9.4 候选 · CORE-004
+- CSS、列车、桌面环境、章节与 3D 手账已按原加载顺序迁移。Chromium 双路径回归及十组同姿态截图对比通过。[架构与复跑命令](docs/ARCHITECTURE.md#chromium-回归)
+- 待总控审核合并及 Pages 发布核对。Safari、硬件 GPU 和真机触控待验收。
+
 ## V2.9.3 已合并 · CORE-003
 - Codex 从 main `a40c33e` 分离正式入口的 16 个栅格图片，逐项源字节与输出一致。HTML 从 2,231,653 B 降至 67,266 B。
-- [对比与回归证据](docs/modules/core-003/README.md)。总控审核通过并合并 [PR #14](https://github.com/Sisyphe2620/Another-Me-Somewhere/pull/14)（68aa420）。Pages 工作流成功，线上 HTTP 与资源响应仍待独立核对。 [工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46532315742)。总控核对候选入口、16 个路径与 Git tree，未独立重跑字节及浏览器验证。下一项为 [CORE-004](https://github.com/Sisyphe2620/Another-Me-Somewhere/issues/15)，仅 Codex 执行渐进式模块化。
+- 总控审核合并 [PR #14](https://github.com/Sisyphe2620/Another-Me-Somewhere/pull/14)（68aa420）。CORE-004 开工前核对 Pages 入口及 16 个素材均为 HTTP 200，响应与 `ba1df25` 的 Git blob 一致，入口 blob 为 `93a3952bce368ed3a746decb3694dd52461eec30`。[素材分离验证](docs/modules/core-003/README.md)
 
 ## V2.9.2 已合并 · JOURNAL-002
 - [PR #12](https://github.com/Sisyphe2620/Another-Me-Somewhere/pull/12) 沿用设计检查点分支，Codex 完成正式入口六条底部书签和章页映射。专注入口待迁移，现有专注内容保留。

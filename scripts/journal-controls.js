@@ -1,39 +1,17 @@
+// The CSS and Three.js renderers share this book and chapter state.
 const JOURNAL_COVER_SRC="./assets/journal/cover.webp";
 const JOURNAL_CLOTH_SRC="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22w%22%20width%3D%224%22%20height%3D%224%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M0%201h4M0%203h4%22%20stroke%3D%22%23062b30%22%20stroke-width%3D%22.8%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M1%200v4M3%200v4%22%20stroke%3D%22%23438383%22%20stroke-width%3D%22.65%22%20opacity%3D%22.40%22%2F%3E%3Cpath%20d%3D%22M0%201h2M2%203h2%22%20stroke%3D%22%238ca79a%22%20stroke-width%3D%22.5%22%20opacity%3D%22.20%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.75%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%2316494d%22%20d%3D%22M0%200h128v128H0z%22%2F%3E%3Cpath%20fill%3D%22url%28%23w%29%22%20d%3D%22M0%200h128v128H0z%22%2F%3E%3Cpath%20filter%3D%22url%28%23n%29%22%20opacity%3D%22.11%22%20d%3D%22M0%200h128v128H0z%22%2F%3E%3C%2Fsvg%3E";
 document.getElementById("cover").style.backgroundImage="url("+JOURNAL_COVER_SRC+")";
 (()=>{const cover=document.getElementById('cover'),base=document.getElementById('base'),edge=document.createElement('div');edge.className='lab-edge';cover.before(edge);
 function rim(parent){const w=485,h=604,r=17,n=12,pts=[];for(const [cx,cy,start] of [[w-r,r,-90],[w-r,h-r,0],[r,h-r,90],[r,r,180]])for(let j=0;j<=n;j++){const a=(start+j*90/n)*Math.PI/180;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}let u=0;for(let i=0;i<pts.length;i++){const [x,y]=pts[i],[xx,yy]=pts[(i+1)%pts.length],dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy);if(len<.001)continue;const f=document.createElement('i');f.className='lab-facet';f.style.width=(len+.18)+'px';f.style.height='8px';f.style.transform='translate3d('+x+'px,'+y+'px,-8px) rotateZ('+Math.atan2(dy,dx)*180/Math.PI+'deg) rotateX(90deg)';f.style.backgroundPosition='0 0,'+(-u)+'px 0';parent.append(f);u+=len}}
 rim(edge);rim(base);const rear=document.createElement('div');rear.className='lab-backface';rear.textContent='✧  Somewhere, the journey continues.';base.append(rear)})();
-const art={"map": "./assets/journal/map.webp", "icon3": "./assets/toolbar/icon-3.webp", "music": "./assets/journal/music.webp", "icon0": "./assets/toolbar/icon-0.webp", "train": "./assets/train/train.webp", "cafe": "./assets/journal/cafe.webp", "garden": "./assets/journal/garden.webp", "tunnel": "./assets/train/tunnel.webp", "clock": "./assets/journal/clock.webp", "icon1": "./assets/toolbar/icon-1.webp", "icon4": "./assets/toolbar/icon-4.webp", "camera": "./assets/journal/camera.webp", "icon2": "./assets/toolbar/icon-2.webp", "icon5": "./assets/toolbar/icon-5.webp"};
-const $=id=>document.getElementById(id), stage=$('stage'), cssbook=$('cssbook'), slider=$('slider'), toggle=$('toggle'), pct=$('pct');
+const cssbook=$('cssbook'), slider=$('slider'), toggle=$('toggle'), pct=$('pct');
 const assets=[{key:'clock',side:'left',x:28,y:25,w:232,h:164,delay:.03},{key:'garden',side:'left',x:246,y:64,w:212,h:149,delay:.08},{key:'cafe',side:'left',x:62,y:244,w:338,h:189,delay:.18},{key:'map',side:'right',x:31,y:50,w:405,h:190,delay:.06},{key:'camera',side:'right',x:21,y:263,w:216,h:147,delay:.15},{key:'music',side:'right',x:224,y:257,w:233,h:126,delay:.21}];
 for(const a of assets){const card=document.createElement('div');card.className='card';Object.assign(card.style,{left:a.x+'px',top:a.y+'px',width:a.w+'px',height:a.h+'px'});const im=document.createElement('img');im.src=art[a.key];im.alt=a.key;const stand=document.createElement('div');stand.className='stand';card.append(stand,im);$(a.side).append(card);a.el=card}
-document.querySelectorAll('.toolrow span').forEach((e,i)=>{const im=document.createElement('img');im.src=art['icon'+i];im.alt='';e.replaceChildren(im)});$('train').src=art.train;$('tunnel').src=art.tunnel;
-const far='<svg viewBox="0 0 1440 135" preserveAspectRatio="none"><path d="M0 103 110 31l105 50 115-65 116 79 136-63 140 60 120-71 132 62 132-40 134 62 100-59v89H0z" fill="#91aea0"/><path d="M0 125 150 69l144 35 130-57 140 55 175-37 142 35 140-49 144 51 175-40v73H0z" fill="#789b86"/><g fill="#537c65"><path d="M100 120l29-68 29 68zm62 0 23-54 23 54zm410 0 30-78 30 78zm53 0 20-49 20 49zm450 0 28-62 28 62zm70 0 25-58 25 58z"/></g><g fill="#dec7a1"><rect x="310" y="83" width="41" height="36"/><rect x="355" y="98" width="36" height="26"/><rect x="880" y="90" width="49" height="35"/></g><g fill="#b48560"><path d="M305 84l26-22 26 22zm45 15 23-20 23 20zm525-8 29-23 29 23z"/></g></svg>';
-const near='<svg viewBox="0 0 1440 85"><g fill="#638b6f" stroke="#e5e5c8" stroke-width="3" stroke-linejoin="round"><path d="M-10 85Q8 48 30 62q12-38 36-11 22-24 37 12 22-12 36 22z"/><path d="M350 85q13-26 30-17 14-36 35-12 21-14 38 29z"/><path d="M720 85q14-40 35-25 20-31 41 2 26-11 41 23z"/><path d="M1110 85q14-36 35-20 14-28 37-10 24-4 37 30z"/></g></svg>';
-$('far').innerHTML=far+far;$('near').innerHTML=near+near;
+loadDesktopArt();
+const renderEnvironment=createRailEnvironment();
+
 let q=0,target=0,raf=0,paused=false,three=null,yaw=0,pitch=0,drag=null;
-const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-const popOrder={clock:0,garden:1,map:2,cafe:3,camera:4,music:5};
-// Chapter indices stay stable for the deferred focus content.
-const chapters=[
- {label:'专注',en:'FOCUS & NOTES',sub:'番茄钟 · 今日小事',icon:'◷',color:'#d7ad58',keys:['clock','garden']},
- {label:'习惯',en:'LITTLE HABITS',sub:'每日习惯 · 打卡',icon:'✿',color:'#9eb39a',keys:['garden']},
- {label:'心情',en:'MOOD & MUSIC',sub:'心情 · 壁纸 · 音乐',icon:'♫',color:'#ca8c79',keys:['music']},
- {label:'地图',en:'TRAVEL MAP',sub:'旅行地图 · 明信片',icon:'◇',color:'#92b4c0',keys:['map']},
- {label:'咖啡',en:'SLOW CAFE',sub:'咖啡馆 · 配方收藏',icon:'☕',color:'#d5ae65',keys:['cafe']},
- {label:'相册',en:'TRAVEL ALBUM',sub:'旅途照片 · 剪贴页',icon:'▣',color:'#c98f81',keys:['camera']},
- {label:'设置',en:'SETTINGS',sub:'显示 · 音量 · 存档',icon:'⚙',color:'#d9c6a2',keys:[]}
-];
-// The focus chapter remains registered at index 0 for its later migration.
-const chapterBookmarks=[
- {chapter:1,color:'#914e44',edge:'#55302b',thread:'#e1ae75',length:1.04},
- {chapter:2,color:'#c2a078',edge:'#79583d',thread:'#976344',length:.96},
- {chapter:3,color:'#647762',edge:'#3a4c3c',thread:'#d1b084',length:1.10},
- {chapter:4,color:'#657a82',edge:'#394d54',thread:'#cbb393',length:1.00},
- {chapter:5,color:'#a47a49',edge:'#5b412d',thread:'#e3bf8b',length:1.13},
- {chapter:6,color:'#84677a',edge:'#4d3747',thread:'#d5ab88',length:1.03}
-];
 let section=chapterBookmarks[0].chapter,fold=1,turning=false,turnAngle=0,turnVisible=false,turnRaf=0;
 
 function makeLeatherGrain(){
@@ -118,7 +96,6 @@ function activateBookmark(i){
 const headings=['left','right'].map(id=>{const h=document.createElement('div');h.className='chapter-heading';$(id).append(h);return h});
 const leaf=document.createElement('div');leaf.className='turn-leaf';leaf.innerHTML='<i></i><i></i>';cssbook.append(leaf);
 function inChapter(a){return chapters[section].keys.includes(a.key)}
-function chapterNumber(index){return chapterBookmarks.findIndex(bookmark=>bookmark.chapter===index)+1}
 function syncChapter(){
  const chapter=chapters[section],number=chapterNumber(section);
  headings[0].innerHTML=chapter.en+'<small>'+chapter.sub+'</small>';
@@ -136,34 +113,10 @@ syncChapter();
 function rise(a,p){if(!inChapter(a))return 0;const start=.60+popOrder[a.key]*.053;const order=chapters[section].keys.indexOf(a.key);return smooth((p-start)/.135)*smooth(clamp((fold-order*.16)/(1-order*.16)))}
 function pose(p){q=clamp(p);cssbook.style.setProperty('--shift',(-237.5*(1-q))+'px');cssbook.style.setProperty('--hinge',180*(1-smooth((q-.16)/.84))+'deg');cssbook.style.setProperty('--clasp',(-115*smooth(q/.16))+'deg');$('base').style.left=(50*(1-q)-1)+'%';for(const a of assets){let k=rise(a,q);a.el.style.setProperty('--rise',-90*k+'deg');a.el.style.setProperty('--upright',k);a.el.style.visibility=!inChapter(a)||(a.side==='left'&&q<.51)?'hidden':'visible'}leaf.style.display=turnVisible?'block':'none';leaf.style.transform='translateZ(8px) rotateY('+(-turnAngle*180/Math.PI)+'deg)';for(const b of bookmarkButtons)b.setAttribute('aria-disabled',String((q>=.05&&q<.98)||turning));for(const child of $('left').querySelectorAll('.path,.pageNum,.chapter-heading'))child.style.visibility=q<.51?'hidden':'visible';$('cover').style.pointerEvents=q<.08?'auto':'none';$('cover').tabIndex=q<.05?0:-1;slider.value=Math.round(q*100);pct.textContent=Math.round(q*100)+'%';toggle.textContent=q>.5?'合上手账':'打开手账';toggle.setAttribute('aria-expanded',String(q>.5));if(three)three.pose(q)}
 function animate(end){if(turning)return;cancelAnimationFrame(raf);target=end;let start=performance.now(),old=q,duration=Math.max(150,(end>old?2600:2200)*Math.abs(end-old));function tick(t){let f=clamp((t-start)/duration);pose(old+(end-old)*smooth(f));if(f<1)raf=requestAnimationFrame(tick);else raf=0}raf=requestAnimationFrame(tick)}
-toggle.onclick=()=>animate(raf?1-target:q>.5?0:1);$('cover').onclick=()=>animate(1);$('cover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();animate(1)}};slider.oninput=()=>{cancelAnimationFrame(raf);raf=0;pose(+slider.value/100);target=q};/* The same distance integral drives all motion. Never reset phase on pause. */
-const trainMotion=(()=>{
- const farEl=$('far'),nearEl=$('near'),railEl=document.querySelector('.railscene .rail'),trainEl=document.querySelector('.train-assembly'),tunnelEl=$('tunnel'),rod=document.querySelector('.drive-rod'),wheels=[...document.querySelectorAll('.spinwheel')],smokeRoot=$('steam-particles'),button=$('pause'),label=document.querySelector('.journeylabel');
- const svgNS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const mod=(v,n)=>((v%n)+n)%n;
- let speed=1,dist=0,goal=1,phase='running',elapsed=0,from=1,duration=0,hold=0,burst=[],particles=[],regular=.7,last=0,handle=0;
- const pool=Array.from({length:18},()=>{const e=document.createElementNS(svgNS,'use');e.setAttribute('href','#steam-cloud');e.style.display='none';smokeRoot.append(e);return e});
- function puff(strength){if(reduce)return;const el=pool.find(e=>e.style.display==='none');if(!el)return;const i=particles.length;el.style.display='';particles.push({el,age:0,life:2.3+strength*.65,size:.36+strength*.18+(i%3)*.045,dx:19+strength*27,dy:26+strength*11,twist:(i%2?1:-1)*7})}
- function status(){button.textContent=goal===0?'继续列车':'暂停列车';button.setAttribute('aria-pressed',String(goal===0));const msg={running:'慢慢旅行',braking:'缓慢减速中…',stopped:'列车已停靠',starting:'列车启动中…'}[phase];label.textContent='● ON THE RAIL · '+msg}
- function targetSpeed(v){goal=v;from=speed;elapsed=0;hold=v===1&&speed<.06?.38:0;duration=(v===0?3.1:4.0)*Math.abs(v-speed);duration=Math.max(.18,duration);phase=v===0?'braking':'starting';if(v===1){burst=[0,.19,.41,.68];puff(1);burst.shift()}else burst=[];status();wake()}
- function step(dt){
-  if(phase==='braking'||phase==='starting'){
-    elapsed+=dt;
-    if(phase==='starting'){while(burst.length&&elapsed>=burst[0]){burst.shift();puff(1)}}
-    const f=clamp((elapsed-hold)/duration);const previous=speed;speed=from+(goal-from)*smooth(f);
-    dist+=dt*(previous+speed)/2;
-    if(f>=1){speed=goal;phase=goal?'running':'stopped';status()}
-  }else dist+=dt*speed;
-  if(speed>.12){regular-=dt*speed;if(regular<=0){puff(.35+speed*.2);regular+=1.4}}
-  for(const p of particles){p.age+=dt;let f=clamp(p.age/p.life);if(f>=1){p.el.style.display='none';continue}const opacity=Math.min(1,f*11)*(1-smooth((f-.58)/.42));p.el.setAttribute('transform','translate('+(77+p.dx*f*f).toFixed(2)+' '+(18-p.dy*f-10*f*f).toFixed(2)+') rotate('+(p.twist*f).toFixed(2)+') scale('+(p.size*(.58+1.1*f)).toFixed(3)+')');p.el.setAttribute('opacity',opacity.toFixed(3))}
-  particles=particles.filter(p=>p.age<p.life);
- }
- function render(){farEl.style.transform='translateX('+(-1440+mod(dist*1440/34,1440))+'px)';nearEl.style.transform='translateX('+(-1440+mod(dist*96,1440))+'px)';railEl.style.backgroundPosition=mod(dist*96,70)+'px 0';tunnelEl.style.transform='translateX('+(-225+mod((dist+14)*96,1680))+'px)';trainEl.style.transform='translateY('+(-.65*(1-Math.cos(dist*2*Math.PI/1.8))/2*speed)+'px)';for(const w of wheels){const t=parseFloat(w.style.getPropertyValue('--turn'))||1;w.style.transform='rotate('+(-mod(dist/t,1)*360)+'deg)'}const a=dist*2*Math.PI/1.069;rod.style.transform='translate('+(2*Math.cos(a))+'px,'+(-2*Math.sin(a))+'px)'}
- function frame(now){handle=0;const dt=last?Math.min(.1,Math.max(0,(now-last)/1000)):0;last=now;step(dt);render();if(phase!=='stopped'||particles.length)handle=requestAnimationFrame(frame);else last=0}
- function wake(){if(!handle){last=0;handle=requestAnimationFrame(frame)}}
- button.onclick=()=>targetSpeed(1-goal);status();render();wake();
- return {getState:()=>({speed,dist,phase,particles:particles.length}),targetSpeed,step,render};
-})();
+toggle.onclick=()=>animate(raf?1-target:q>.5?0:1);$('cover').onclick=()=>animate(1);$('cover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();animate(1)}};slider.oninput=()=>{cancelAnimationFrame(raf);raf=0;pose(+slider.value/100);target=q};
+
+const trainMotion=createTrainMotion({clamp,smooth,renderEnvironment});
+
 function view(){cssbook.style.setProperty('--tilt',(48+pitch*20)+'deg');cssbook.style.setProperty('--roll',(-2+yaw*28)+'deg');if(three)three.view(yaw,pitch)}$('reset').onclick=()=>{yaw=pitch=0;view()};const zone=$('zone');
 zone.addEventListener('pointerdown',event=>{
  if(drag||!event.isPrimary||event.button!==0)return;
@@ -189,4 +142,6 @@ zone.addEventListener('pointerup',event=>{
 function cancelDrag(event){if(drag?.id===event.pointerId)drag=null}
 zone.addEventListener('pointercancel',cancelDrag);
 zone.addEventListener('lostpointercapture',cancelDrag);
-function resize(){const w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight;stage.style.setProperty('--fit',String(Math.max(.01,Math.min(w/1440,h/900))));}addEventListener('resize',resize);addEventListener('orientationchange',resize);if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(document.documentElement);resize();pose(0);function clock(){$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,30000);
+fitStage();
+pose(0);
+startDesktopClock();

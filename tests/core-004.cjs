@@ -167,19 +167,28 @@ async function remember(page, name) {
   const after = PNG.sync.read(screenshot);
   assert.deepEqual([after.width, after.height], [before.width, before.height]);
   const version = await page.locator('.footnote').boundingBox();
-  let changed = 0;
-  let outside = 0;
+  const shadow = 4;
+  let footerPixels = 0;
+  let roundingPixels = 0;
+  let unexpectedPixels = 0;
   for (let y = 0; y < after.height; y++) {
     for (let x = 0; x < after.width; x++) {
       const i = (y * after.width + x) * 4;
       if (before.data.readUInt32LE(i) === after.data.readUInt32LE(i)) continue;
-      changed++;
-      if (x < Math.floor(version.x) || x >= Math.ceil(version.x + version.width) ||
-          y < Math.floor(version.y) || y >= Math.ceil(version.y + version.height)) outside++;
+      if (x >= Math.floor(version.x) - shadow && x < Math.ceil(version.x + version.width) + shadow &&
+          y >= Math.floor(version.y) - shadow && y < Math.ceil(version.y + version.height) + shadow) {
+        footerPixels++;
+        continue;
+      }
+      const delta = Math.max(...[0, 1, 2, 3].map(channel => Math.abs(before.data[i + channel] - after.data[i + channel])));
+      if (delta <= 2) roundingPixels++;
+      else unexpectedPixels++;
     }
   }
-  assert.equal(outside, 0, name + ' pixels outside the version footer');
-  console.log(name + ': ' + changed + ' differing pixels, all within the version footer');
+  assert.equal(unexpectedPixels, 0, name + ' unexpected differing pixels');
+  // Same-build Chromium screenshots also showed scattered 1–2 level differences.
+  assert.ok(roundingPixels <= after.width * after.height * .00025, name + ' has too many rounding pixels: ' + roundingPixels);
+  console.log(name + ': ' + footerPixels + ' version pixels, ' + roundingPixels + ' other pixels within 2/255');
 }
 
 const motion = page => page.evaluate(() => ({

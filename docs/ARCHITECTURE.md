@@ -1,6 +1,31 @@
 # Another Me Somewhere · Phase 0 技术架构审计
 
-> V2.9.3 候选的栅格文件路径及加载验证见 [CORE-003](modules/core-003/README.md)。下文保留 CORE-001 的历史基线。
+## V2.9.4 正式入口
+
+- `sticker-lab-02.html` 先加载 `styles/sticker-lab-02.css`，再按顺序加载 `scripts/desktop.js`、`train.js`、`journal-chapters.js`、`journal-controls.js` 四个经典脚本。样式层叠顺序沿用 V2.9.3，壁纸 URL 从样式表位置解析。JS 贴图 URL 从入口文档解析。
+- `desktop.js` 管理桌面适配和环境；`train.js` 用同一份行驶距离更新轮组、连杆并驱动远近景、轨道和隧道。`journal-chapters.js` 定义章页与书签；`journal-controls.js` 持有唯一的开合、章节、翻页和拖动状态，驱动 CSS 手账。
+- `scripts/journal-3d.js` 保持模块作用域，动态加载 Three.js 0.160.1。贴图就绪后接管显示并读取同一书本状态。模块负责射线检测与渲染器交接，控制器根据命中结果选章。CDN、贴图或 WebGL 失败时由 CSS 手账接续。
+
+### Chromium 回归
+
+从仓库根目录运行。已验证工具版本为 Node 24、Playwright 1.62.1、pngjs 7.0.0、Chromium 156.0.8078.79（Linux、SwiftShader）。已有依赖时可跳过安装步骤。用 `CHROMIUM_PATH` 指定 Chromium 可执行文件。
+
+```sh
+work=$(mktemp -d)
+npm install --prefix "$work/tools" --no-save playwright@1.62.1 pngjs@7.0.0
+export NODE_PATH="$work/tools/node_modules"
+mkdir "$work/base"
+git archive ba1df25 | tar -x -C "$work/base"
+curl -fsSL https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js -o "$work/three.mjs"
+node tests/core-004.cjs "$work/base" "$work/three.mjs" "$work/baseline"
+node tests/core-004.cjs . "$work/three.mjs" "$work/candidate" "$work/baseline"
+```
+
+脚本启动临时 HTTP 服务，在正式子路径加载固定哈希的 CDN 文件，另一路主动阻断 CDN。两路固定时钟和动画步进并输出 PNG。对比涵盖合书、半开、翻页、旋转后的咖啡章与列车启动。页脚版本文字及阴影区域单独统计，其余区域采用同版本重复截图观察到的舍入容差（单通道 ≤2/255，面积 ≤0.025%）。手动预览可运行 `python3 -m http.server 3000`，访问 `http://localhost:3000/sticker-lab-02.html`。
+
+## CORE-001 历史基线
+
+V2.9.3 的栅格路径及验证见 [CORE-003](modules/core-003/README.md)。
 
 2026-11-30 · CORE-001 · 游戏 V2.9.0 · 总控审核通过，PR #2 已合并
 
