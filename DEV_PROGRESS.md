@@ -1,8 +1,8 @@
 # 当前开发进度
 更新：2026-11-30（Winnipeg 本地日期）
-## V2.9.3 候选 · CORE-003
+## V2.9.3 已合并 · CORE-003
 - Codex 从 main `a40c33e` 分离正式入口的 16 个栅格图片，逐项源字节与输出一致。HTML 从 2,231,653 B 降至 67,266 B。
-- [对比与回归证据](docs/modules/core-003/README.md)。候选待总控审核合并，合并后核对 Pages 的版本、入口和资源响应。
+- [对比与回归证据](docs/modules/core-003/README.md)。总控审核通过并合并 [PR #14](https://github.com/Sisyphe2620/Another-Me-Somewhere/pull/14)（68aa420）。Pages 工作流成功，线上 HTTP 与资源响应仍待独立核对。 [工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46532315742)。总控核对候选入口、16 个路径与 Git tree，未独立重跑字节及浏览器验证。下一项为 [CORE-004](https://github.com/Sisyphe2620/Another-Me-Somewhere/issues/15)，仅 Codex 执行渐进式模块化。
 
 ## V2.9.2 已合并 · JOURNAL-002
 - [PR #12](https://github.com/Sisyphe2620/Another-Me-Somewhere/pull/12) 沿用设计检查点分支，Codex 完成正式入口六条底部书签和章页映射。专注入口待迁移，现有专注内容保留。

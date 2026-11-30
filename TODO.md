@@ -1,7 +1,9 @@
 # 开发待办
 ## P0 — 下一轮优先
 - [x] CORE-003：完成 V2.9.3 素材分离和 Chromium 回归。
-- [ ] CORE-003：总控审核合并，随后核对 Pages 的 V2.9.3 入口及素材响应。
+- [x] CORE-003：总控审核合并 PR #14（68aa420）。
+- [ ] CORE-003：独立核对 Pages V2.9.3 入口及素材响应。
+- [ ] CORE-004：V2.9.4 渐进式代码模块化（[Issue #15](https://github.com/Sisyphe2620/Another-Me-Somewhere/issues/15)，Codex 唯一执行者）。
 - [x] JOURNAL-002：完成六条底部皮革书签的正式入口实现和本地回归，进入 PR #12 验收。
 - [x] JOURNAL-002：用户已验收六条底部书签的模型效果。
 - [x] JOURNAL-002：总控技术验收及合并（PR #12，1731caa）。
