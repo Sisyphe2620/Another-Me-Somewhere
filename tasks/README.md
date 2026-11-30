@@ -16,7 +16,7 @@ ChatGPT 设计讨论与资产确认 → 建立任务文档 → Codex 在独立�
 执行者开始前检查开放 PR 和本索引；写明任务 ID、唯一执行者、分支、依赖及状态。已交给 Codex 的任务不再由模块聊天窗口改代码。共享文件及重复任务由总控统一协调。代码合并与 Pages 发布及用户视觉验收分开记录。
 
 ## 待执行
-- CORE-004：[Issue #15](https://github.com/Sisyphe2620/Another-Me-Somewhere/issues/15) · V2.9.4 渐进式代码模块化；唯一执行者 Codex；依赖 CORE-003 合并与回归基线，开工记录分支。
+- CORE-004：[Issue #15](https://github.com/Sisyphe2620/Another-Me-Somewhere/issues/15) · V2.9.4 渐进式代码模块化；唯一执行者 Codex；分支 `codex/core-004-progressive-modules`；依赖 CORE-003（已合并）及 Chromium 双路径回归基线。
 
 ## 近期已合并任务（素材分离）
 - CORE-003：[V2.9.3 内嵌图片无损分离](pending/CORE-003.md)，PR #14 已合并（68aa420）；Pages 工作流成功，线上 HTTP 与资源响应仍待独立核对。
