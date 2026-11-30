@@ -1,9 +1,13 @@
 # 当前开发进度
 更新：2026-11-30（Winnipeg 本地日期）
+## V2.9.3 候选 · CORE-003
+- Codex 从 main `a40c33e` 分离正式入口的 16 个栅格图片，逐项源字节与输出一致。HTML 从 2,231,653 B 降至 67,266 B。
+- [对比与回归证据](docs/modules/core-003/README.md)。候选待总控审核合并，合并后核对 Pages 的版本、入口和资源响应。
+
 ## V2.9.2 已合并 · JOURNAL-002
 - [PR #12](https://github.com/Sisyphe2620/Another-Me-Somewhere/pull/12) 沿用设计检查点分支，Codex 完成正式入口六条底部书签和章页映射。专注入口待迁移，现有专注内容保留。
 - Chromium 双路径回归、模拟触控、几何抽样及局部截图见 [JOURNAL](docs/modules/JOURNAL.md#v292--journal-002-六条底部皮革书签)。用户已通过模型效果验收，对应实现 `da4438b1`。总控已审核源码范围、用户验收版本一致性及 Codex 回归证据，并合并 PR #12（1731caa）。Safari、硬件 GPU 和真机触控仍待验证。
-- [正式 Pages 入口](https://sisyphe2620.github.io/Another-Me-Somewhere/sticker-lab-02.html) 合并前 Codex 实测为 V2.9.1；合并后 main 标题确认 V2.9.2。GitHub Pages 工作流成功；线上 HTTP/响应 blob 尚待独立核对（当前总控网络访问失败）。[Pages 工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46483086794)。见 [任务记录](tasks/pending/JOURNAL-002.md)。
+- [正式 Pages 入口](https://sisyphe2620.github.io/Another-Me-Somewhere/sticker-lab-02.html) 合并前 Codex 实测为 V2.9.1；合并后 main 标题确认 V2.9.2。CORE-003 已核对线上 HTTP 200，V2.9.2 响应与 main `a40c33e` 的入口 blob `d3727a8` 一致。[Pages 工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46483086794)。见 [任务记录](tasks/pending/JOURNAL-002.md)。
 
 ## V2.9.0 历史基线
 - 游戏 V2.9.0；main / sticker-lab-02.html。

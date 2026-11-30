@@ -1,5 +1,8 @@
 # 版本记录
 下列历史根据 GitHub 提交记录整理；未独立验证全部视觉与交互。
+## V2.9.3 — CORE-003（候选）
+- 将正式入口的壁纸、手账贴图、列车、隧道及工具图标原字节提取至 `assets/`，以相对 URL 加载。[素材校验和 Chromium 对比](docs/modules/core-003/README.md)。
+
 ## V2.9.2 — JOURNAL-002（PR #12，已合并）
 - 用户已通过六条书签的模型效果验收。总控审核通过并合并至 main（1731caa）；GitHub Pages 工作流成功；线上 HTTP/响应 blob 尚待独立核对（当前总控网络访问失败）。[Pages 工作流](https://github.com/Sisyphe2620/Another-Me-Somewhere/actions/runs/46483086794)。
 - 底部六条无字皮革实体书签取代侧面七个章节入口及两条装饰飘带。书签随书旋转，合上时可直接点开对应章节。
