@@ -1,7 +1,10 @@
 # 版本记录
 下列历史根据 GitHub 提交记录整理；未独立验证全部视觉与交互。
+## V2.9.4 — CORE-004（候选）
+- 正式入口外移 CSS 和脚本，分离列车、桌面环境、章节配置、手账控制与 Three.js 渲染。新增 Chromium 双路径回归脚本。[架构与测试](docs/ARCHITECTURE.md#v294-正式入口)
+
 ## V2.9.3 — CORE-003（PR #14 已合并）
-- 合并提交 68aa420。Pages 工作流成功，线上 HTTP 与资源响应仍待独立核对。 Safari、硬件 GPU、真机触控仍待验证。
+- 合并提交 68aa420。CORE-004 核对 V2.9.3 Pages 入口及 16 个素材的线上响应与 Git blob 一致。
 - 将正式入口的壁纸、手账贴图、列车、隧道及工具图标原字节提取至 `assets/`，以相对 URL 加载。[素材校验和 Chromium 对比](docs/modules/core-003/README.md)。
 
 ## V2.9.2 — JOURNAL-002（PR #12，已合并）
